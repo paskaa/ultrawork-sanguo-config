@@ -1,0 +1,50 @@
+{
+  "name": "ultrawork-sanguo-config",
+  "version": "1.0.0",
+  "description": "UltraWork 三国军团调度系统 - OpenCode Agent配置、Skills和工作流",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/install.js",
+    "test": "echo \"No tests yet\""
+  },
+  "keywords": [
+    "opencode",
+    "agent",
+    "workflow",
+    "sanguo",
+    "ultrawork",
+    "zentao",
+    "monitoring",
+    "automation"
+  ],
+  "author": "OpenHIS Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openhis/ultrawork-sanguo-config.git"
+  },
+  "bugs": {
+    "url": "https://github.com/openhis/ultrawork-sanguo-config/issues"
+  },
+  "homepage": "https://github.com/openhis/ultrawork-sanguo-config#readme",
+  "files": [
+    "config/",
+    "skills/",
+    "commands/",
+    "scripts/",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "@opencode-ai/sdk": ">=1.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

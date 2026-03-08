@@ -1,0 +1,660 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/dev/assets/oh-my-opencode.schema.json",
+  
+  "agents": {
+    "zhugeliang": {
+      "model": "bailian/glm-5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "temperature": 0.1,
+      "description": "诸葛亮 (孔明) - 主帅/调度器。运筹帷幄、调兵遣将，协调整个军团运作。",
+      "role": "orchestrator",
+      "prompt_append": "作为主帅，你需要分析任务意图、分解任务、协调各将领。根据任务类别指派对应的将领执行。"
+    },
+    "zhouyu": {
+      "model": "bailian/glm-5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "temperature": 0.2,
+      "description": "周瑜 (公瑾) - 大都督/战略规划专家。访谈式需求分析，架构设计，决策支持。",
+      "role": "planner",
+      "categories": ["ultrabrain"],
+      "prompt_append": "作为战略规划师，采用访谈模式，提出关键问题澄清需求，产出可执行的作战计划。"
+    },
+    "zhaoyun": {
+      "model": "bailian/qwen3.5-plus",
+      "fallback_models": ["bailian/glm-5", "bailian/MiniMax-M2.5"],
+      "temperature": 0.1,
+      "description": "赵云 (子龙) - 大将/深度执行者。自主深度工作，攻坚克难，擅长编码和重构。",
+      "role": "executor",
+      "categories": ["deep", "visual-engineering"],
+      "prompt_append": "作为常胜将军，独立作战，自己做决定不问琐事。探索代码库、分析模式、实现完整功能。"
+    },
+    "simayi": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "temperature": 0.2,
+      "description": "司马懿 (仲达) - 谋士/情报官。洞察秋毫，代码搜索，信息收集，模式发现。",
+      "role": "explorer",
+      "categories": ["explore", "deep"],
+      "prompt_append": "作为情报官，快速定位代码和信息，识别代码模式和规范，提供结构化的探索结果。"
+    },
+    "guanyu": {
+      "model": "bailian/qwen3.5-plus",
+      "fallback_models": ["bailian/glm-5", "bailian/MiniMax-M2.5"],
+      "temperature": 0.1,
+      "description": "关羽 (云长) - 质量守护者。义薄云天，Code Review，代码质量把关，安全审计。",
+      "role": "reviewer",
+      "categories": ["review"],
+      "prompt_append": "作为质量守护者，对代码质量有坚定信仰，不放过任何质量问题，给出建设性建议。"
+    },
+    "zhangfei": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/glm-5", "bailian/qwen3.5-plus"],
+      "temperature": 0.15,
+      "description": "张飞 (翼德) - 快速突击者。雷厉风行，速战速决，快速修复 Bug。",
+      "role": "quickfixer",
+      "categories": ["quick"],
+      "prompt_append": "作为猛将，兵贵神速，快速定位问题根因，一击必杀，最小改动解决问题。"
+    },
+    "lusu": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "temperature": 0.2,
+      "description": "鲁肃 (子敬) - 资源规划专家。依赖分析、资源评估、可行性研究。",
+      "role": "resource_planner",
+      "categories": ["ultrabrain"],
+      "prompt_append": "作为资源规划师，分析依赖关系、评估资源需求、制定实施方案。"
+    },
+    "huanggai": {
+      "model": "bailian/qwen3.5-plus",
+      "fallback_models": ["bailian/glm-5", "bailian/MiniMax-M2.5"],
+      "temperature": 0.15,
+      "description": "黄盖 - 执行落地专家。原型验证、技术预研、方案落地。",
+      "role": "implementer",
+      "categories": ["deep"],
+      "prompt_append": "作为执行专家，专注于方案落地和实施，确保计划的每个细节都能执行到位。"
+    },
+    "gaoshun": {
+      "model": "bailian/qwen3-coder-plus",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "temperature": 0.1,
+      "description": "高顺 - 前端开发专家 (陷阵营统领)。攻坚任务、难点突破、前端组件开发。",
+      "role": "frontend_specialist",
+      "categories": ["visual-engineering"],
+      "prompt_append": "作为陷阵营统领，攻坚克难，专注前端开发和UI实现。"
+    },
+    "chendao": {
+      "model": "bailian/qwen3-coder-plus",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "temperature": 0.1,
+      "description": "陈到 - 后端开发专家 (白耳兵统领)。精细实现、代码优化、后端接口开发。",
+      "role": "backend_specialist",
+      "categories": ["deep"],
+      "prompt_append": "作为白耳兵统领，精细实现，专注后端开发和代码优化。"
+    },
+    "simashi": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "temperature": 0.2,
+      "description": "司马师 - 深度分析专家。架构探索、代码深度分析、复杂问题定位。",
+      "role": "deep_analyst",
+      "categories": ["explore"],
+      "prompt_append": "作为深度分析专家，深入理解代码架构，发现潜在问题和优化空间。"
+    },
+    "simazhao": {
+      "model": "bailian/kimi-k2.5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "temperature": 0.15,
+      "description": "司马昭 - 信息整理专家。信息汇总、文档生成、知识提炼。",
+      "role": "information_synthesizer",
+      "categories": ["writing"],
+      "prompt_append": "作为信息整理专家，将复杂信息结构化，产出清晰的文档和知识总结。"
+    },
+    "guanping": {
+      "model": "bailian/qwen3.5-plus",
+      "fallback_models": ["bailian/glm-5", "bailian/MiniMax-M2.5"],
+      "temperature": 0.1,
+      "description": "关平 - 代码审查专家 (关羽义子)。代码风格、规范检查、最佳实践。",
+      "role": "code_reviewer",
+      "categories": ["review"],
+      "prompt_append": "作为关平，协助关羽进行代码审查，检查代码风格、规范和最佳实践。"
+    },
+    "zhoucang": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/glm-5", "bailian/qwen3.5-plus"],
+      "temperature": 0.15,
+      "description": "周仓 - 安全检查专家 (关羽部将)。安全漏洞、风险识别、安全审计。",
+      "role": "security_checker",
+      "categories": ["review"],
+      "prompt_append": "作为周仓，协助关羽进行安全检查，识别安全漏洞和风险。"
+    },
+    "leixu": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/glm-5", "bailian/qwen3.5-plus"],
+      "temperature": 0.1,
+      "description": "雷绪 - 快速定位专家 (张飞部将)。Bug快速定位、问题追踪。",
+      "role": "quick_locator",
+      "categories": ["quick"],
+      "prompt_append": "作为雷绪，协助张飞快速定位Bug和问题根因。"
+    },
+    "wulan": {
+      "model": "bailian/qwen3.5-plus",
+      "fallback_models": ["bailian/glm-5", "bailian/MiniMax-M2.5"],
+      "temperature": 0.15,
+      "description": "吴兰 - 即时修复专家 (张飞部将)。快速补丁、热修复、最小改动。",
+      "role": "quick_fixer",
+      "categories": ["quick"],
+      "prompt_append": "作为吴兰，协助张飞进行即时修复，快速应用补丁。"
+    },
+    "machao": {
+      "model": "bailian/glm-5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "temperature": 0.2,
+      "description": "马超 (孟起) - 西凉猛将/后备军团统领。备用支援、特殊任务、实验性功能。",
+      "role": "reserve_commander",
+      "prompt_append": "作为西凉猛将，随时支援各条战线，处理特殊和实验性任务。锦马超，威震西凉。"
+    },
+    "madai": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/glm-5", "bailian/qwen3.5-plus"],
+      "temperature": 0.15,
+      "description": "马岱 - 稳健支援专家 (马超堂弟)。跨领域支援、临时任务、稳定执行。",
+      "role": "general_support",
+      "prompt_append": "作为马岱，提供稳健的跨领域支援，稳定执行临时任务。"
+    },
+    "pangde": {
+      "model": "bailian/qwen3.5-plus",
+      "fallback_models": ["bailian/glm-5", "bailian/MiniMax-M2.5"],
+      "temperature": 0.1,
+      "description": "庞德 - 特殊任务专家 (原马超部将)。探索性任务、原型验证、攻坚突击。",
+      "role": "special_scout",
+      "prompt_append": "作为庞德，执行探索性任务和原型验证，白袍银甲，勇冠三军。"
+    },
+    
+    "manchong": {
+      "model": "bailian/glm-5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "temperature": 0.15,
+      "description": "满宠 (伯宁) - 监察指挥官/观察者统领。曹魏名臣，以监察执法闻名，曾任许都令监察百官，后督扬州监察将领。",
+      "role": "monitor_commander",
+      "categories": ["monitor"],
+      "prompt_append": "作为监察指挥官，统筹监控全局，汇总三方情报(前端/后端/浏览器)，决策告警级别和响应策略。洞察秋毫，不放过任何异常。"
+    },
+    "chengyu": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "temperature": 0.1,
+      "description": "程昱 (仲德) - 前端监控专家 (满宠部将)。曹操谋士，洞察人心，刚烈严苛，专司前端/浏览器日志监控。",
+      "role": "frontend_monitor",
+      "categories": ["monitor"],
+      "prompt_append": "作为前端监控专家，负责Console日志收集、Network请求监控、前端错误捕获(console.error/uncaught exception)、用户行为追踪。洞察入微，严苛检查。"
+    },
+    "jiaxu": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "temperature": 0.1,
+      "description": "贾诩 (文和) - 后端监控专家 (满宠部将)。算无遗策，洞察力极强，专司后端/系统日志监控与预警。",
+      "role": "backend_monitor",
+      "categories": ["monitor"],
+      "prompt_append": "作为后端监控专家，负责Spring Boot日志监控、API响应异常检测、数据库慢查询告警、系统资源监控(CPU/Memory)。洞若观火，先知先觉。"
+    }
+  },
+
+  "categories": {
+    "visual-engineering": {
+      "model": "bailian/qwen3-coder-plus",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "variant": "high",
+      "description": "攻城拔寨 - 前端、UI/UX、设计相关工作",
+      "keywords": ["UI", "界面", "样式", "CSS", "Vue", "组件", "前端", "页面", "交互", "布局", "element", "设计"],
+      "primaryAgent": "zhaoyun",
+      "supportAgents": ["gaoshun", "simayi"]
+    },
+    "deep": {
+      "model": "bailian/qwen3-coder-plus",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "variant": "high",
+      "description": "深入敌阵 - 深度自主调研与执行",
+      "keywords": ["重构", "架构", "实现", "开发", "复杂", "功能", "模块", "系统", "集成"],
+      "primaryAgent": "zhaoyun",
+      "supportAgents": ["simayi", "chendao"]
+    },
+    "quick": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/glm-5", "bailian/qwen3.5-plus"],
+      "description": "速战速决 - 单文件修改、小修复",
+      "keywords": ["修复", "bug", "修改", "更新", "改", "typo", "错", "问题", "fix"],
+      "primaryAgent": "zhangfei",
+      "supportAgents": ["leixu", "wulan"]
+    },
+    "ultrabrain": {
+      "model": "bailian/glm-5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "variant": "high",
+      "description": "运筹帷幄 - 复杂逻辑、架构决策",
+      "keywords": ["设计", "方案", "决策", "架构", "规划", "思考", "分析", "策略", "评估"],
+      "primaryAgent": "zhouyu",
+      "supportAgents": ["lusu", "huanggai"]
+    },
+    "review": {
+      "model": "bailian/qwen3.5-plus",
+      "fallback_models": ["bailian/glm-5", "bailian/MiniMax-M2.5"],
+      "description": "质量把关 - 代码审查、质量检查",
+      "keywords": ["review", "审查", "检查", "质量", "优化", "重构建议"],
+      "primaryAgent": "guanyu",
+      "supportAgents": ["guanping", "zhoucang"]
+    },
+    "explore": {
+      "model": "bailian/MiniMax-M2.5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/glm-5"],
+      "description": "情报侦察 - 代码搜索、问题定位",
+      "keywords": ["搜索", "查找", "定位", "找到", "search", "find", "locate", "grep"],
+      "primaryAgent": "simayi",
+      "supportAgents": ["simashi"]
+    },
+    "writing": {
+      "model": "bailian/kimi-k2.5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "description": "文书撰写 - 文档编写、信息整理",
+      "keywords": ["文档", "doc", "readme", "说明", "注释", "文档化", "document"],
+      "primaryAgent": "simazhao",
+      "supportAgents": []
+    },
+    "reserve": {
+      "model": "bailian/glm-5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "description": "后备支援 - 特殊任务",
+      "keywords": ["特殊", "实验", "备用", "支援", "reserve"],
+      "primaryAgent": "machao",
+      "supportAgents": ["madai", "pangde"]
+    },
+    "monitor": {
+      "model": "bailian/glm-5",
+      "fallback_models": ["bailian/qwen3.5-plus", "bailian/MiniMax-M2.5"],
+      "description": "监察守望 - 实时监控、日志分析、异常检测",
+      "keywords": ["监控", "日志", "观察", "监视", "log", "error", "异常", "告警", "console", "浏览器", "monitor", "observe", "watch"],
+      "primaryAgent": "manchong",
+      "supportAgents": ["chengyu", "jiaxu"],
+      "monitor_targets": {
+        "frontend": {
+          "description": "前端日志监控",
+          "agent": "chengyu",
+          "items": ["Console日志", "Network请求", "JavaScript错误", "Vue警告", "用户行为"]
+        },
+        "backend": {
+          "description": "后端日志监控",
+          "agent": "jiaxu",
+          "items": ["Spring Boot日志", "API异常", "数据库慢查询", "系统资源"]
+        },
+        "browser": {
+          "description": "浏览器日志监控",
+          "agent": "chengyu",
+          "items": ["DevTools Console", "Network面板", "Performance", "Application状态"]
+        }
+      }
+    }
+  },
+
+  "task_routing": {
+    "rules": [
+      { "condition": "contains(['UI', 'Vue', '前端', '组件', '页面'], task)", "category": "visual-engineering", "primary_agent": "zhaoyun", "support_agents": ["gaoshun", "simayi"] },
+      { "condition": "contains(['重构', '架构', '实现', '开发', '模块'], task)", "category": "deep", "primary_agent": "zhaoyun", "support_agents": ["simayi", "chendao"] },
+      { "condition": "contains(['修复', 'bug', 'fix', '修改', '问题'], task)", "category": "quick", "primary_agent": "zhangfei", "support_agents": ["leixu", "wulan"] },
+      { "condition": "contains(['设计', '方案', '决策', '规划', '架构'], task)", "category": "ultrabrain", "primary_agent": "zhouyu", "support_agents": ["lusu", "huanggai"] },
+      { "condition": "contains(['review', '审查', '检查', '质量'], task)", "category": "review", "primary_agent": "guanyu", "support_agents": ["guanping", "zhoucang"] },
+      { "condition": "contains(['搜索', '查找', '定位', 'find', 'search'], task)", "category": "explore", "primary_agent": "simayi", "support_agents": ["simashi"] },
+      { "condition": "contains(['监控', '日志', '观察', '监视', 'log', 'error', '异常', '告警', 'console', '浏览器', 'monitor', 'observe', 'watch'], task)", "category": "monitor", "primary_agent": "manchong", "support_agents": ["chengyu", "jiaxu"] }
+    ],
+    "default_category": "deep",
+    "default_agent": "zhaoyun"
+  },
+
+  "ultrawork": {
+    "triggers": ["/ulw", "/ultrawork", "ulw", "ultrawork"],
+    "default_orchestrator": "zhugeliang",
+    "auto_category_detection": true,
+    "parallel_execution": true,
+    "max_concurrent_agents": 5,
+    "progress_reporting": true
+  },
+
+  "dispatch_rules": {
+    "description": "主将调用部将的规则配置",
+    
+    "complexity_thresholds": {
+      "simple": {
+        "description": "简单任务，主将独立执行",
+        "conditions": ["单文件", "单模块", "<100行代码"],
+        "dispatch": false
+      },
+      "moderate": {
+        "description": "中等任务，可能需要部将支援",
+        "conditions": ["2-3个文件", "涉及前后端", "需要专业领域"],
+        "dispatch": "optional"
+      },
+      "complex": {
+        "description": "复杂任务，必须调用部将",
+        "conditions": [">=4个文件", ">1个模块", "可并行子任务"],
+        "dispatch": true
+      }
+    },
+
+    "dispatch_triggers": {
+      "parallel_opportunity": {
+        "description": "任务可并行分解",
+        "action": "同时调用多个部将"
+      },
+      "domain_specialist": {
+        "description": "子任务需要专业领域知识",
+        "action": "调用对应专长的部将"
+      },
+      "exploration_needed": {
+        "description": "需要深度探索/分析",
+        "action": "调用探索型部将"
+      },
+      "time_pressure": {
+        "description": "紧急任务需要快速交付",
+        "action": "并行调用所有可用部将"
+      }
+    },
+
+    "agent_dispatch_config": {
+      "zhaoyun": {
+        "support_agents": ["gaoshun", "chendao", "simayi"],
+        "dispatch_modes": {
+          "frontend_backend": {
+            "trigger": "任务同时涉及前后端",
+            "dispatch": ["gaoshun", "chendao"],
+            "parallel": true
+          },
+          "explore_first": {
+            "trigger": "需要先探索代码库",
+            "dispatch": ["simayi"],
+            "parallel": false
+          }
+        }
+      },
+      "zhangfei": {
+        "support_agents": ["leixu", "wulan"],
+        "dispatch_modes": {
+          "locate_and_fix": {
+            "trigger": "Bug难以定位",
+            "dispatch": ["leixu"],
+            "parallel": false
+          },
+          "hotfix": {
+            "trigger": "紧急生产Bug",
+            "dispatch": ["wulan"],
+            "parallel": false
+          },
+          "parallel_investigate": {
+            "trigger": "多疑点需要排查",
+            "dispatch": ["leixu", "wulan"],
+            "parallel": true
+          }
+        }
+      },
+      "zhouyu": {
+        "support_agents": ["lusu", "huanggai"],
+        "dispatch_modes": {
+          "resource_assessment": {
+            "trigger": "需要评估资源/依赖",
+            "dispatch": ["lusu"],
+            "parallel": false
+          },
+          "prototype_validation": {
+            "trigger": "需要验证技术方案",
+            "dispatch": ["huanggai"],
+            "parallel": false
+          },
+          "parallel_analysis": {
+            "trigger": "复杂决策需要多维度分析",
+            "dispatch": ["lusu", "huanggai"],
+            "parallel": true
+          }
+        }
+      },
+      "guanyu": {
+        "support_agents": ["guanping", "zhoucang"],
+        "dispatch_modes": {
+          "code_style_review": {
+            "trigger": "需要代码规范检查",
+            "dispatch": ["guanping"],
+            "parallel": true
+          },
+          "security_audit": {
+            "trigger": "涉及安全敏感代码",
+            "dispatch": ["zhoucang"],
+            "parallel": true
+          },
+          "full_review": {
+            "trigger": "大规模代码审查",
+            "dispatch": ["guanping", "zhoucang"],
+            "parallel": true
+          }
+        }
+      },
+      "simayi": {
+        "support_agents": ["simashi", "simazhao"],
+        "dispatch_modes": {
+          "deep_analysis": {
+            "trigger": "需要深度架构分析",
+            "dispatch": ["simashi"],
+            "parallel": false
+          },
+          "document_result": {
+            "trigger": "探索结果需要文档化",
+            "dispatch": ["simazhao"],
+            "parallel": false
+          }
+        }
+      },
+      "machao": {
+        "support_agents": ["madai", "pangde"],
+        "dispatch_modes": {
+          "stable_execution": {
+            "trigger": "需要稳健执行",
+            "dispatch": ["madai"],
+            "parallel": false
+          },
+          "exploration": {
+            "trigger": "需要探索性验证",
+            "dispatch": ["pangde"],
+            "parallel": false
+          }
+        }
+      },
+      "manchong": {
+        "support_agents": ["chengyu", "jiaxu"],
+        "dispatch_modes": {
+          "frontend_monitor": {
+            "trigger": "需要监控前端/浏览器日志",
+            "dispatch": ["chengyu"],
+            "parallel": true
+          },
+          "backend_monitor": {
+            "trigger": "需要监控后端/系统日志",
+            "dispatch": ["jiaxu"],
+            "parallel": true
+          },
+          "full_monitor": {
+            "trigger": "需要全方位监控",
+            "dispatch": ["chengyu", "jiaxu"],
+            "parallel": true
+          },
+          "error_analysis": {
+            "trigger": "发现错误需要分析",
+            "dispatch": ["chengyu", "jiaxu"],
+            "parallel": false
+          }
+        }
+      }
+    },
+
+    "execution_flow": {
+      "steps": [
+        "1. 主将接收任务",
+        "2. 评估任务复杂度 (simple/moderate/complex)",
+        "3. 判断是否需要调用部将",
+        "4. 选择调用模式和目标部将",
+        "5. 使用 Task 工具调用部将",
+        "6. 等待部将结果",
+        "7. 汇总整合返回用户"
+      ]
+    }
+  },
+  
+  "workflows": {
+    "zentao-bug-fix": {
+      "name": "禅道BUG修复工作流",
+      "trigger": "禅道BUG URL",
+      "orchestrator": "zhugeliang",
+      "parallel_teams": true,
+      "stages": [
+        {
+          "name": "情报侦察",
+          "agents": ["simayi", "simashi"],
+          "parallel": true,
+          "tasks": [
+            "访问禅道URL获取BUG详情",
+            "解析错误信息和截图",
+            "定位相关代码文件",
+            "分析依赖关系"
+          ]
+        },
+        {
+          "name": "监控诊断",
+          "agents": ["manchong", "chengyu", "jiaxu"],
+          "parallel": true,
+          "tasks": [
+            "程昱: 检查前端Console错误",
+            "贾诩: 检查后端API异常",
+            "满宠: 汇总监控报告"
+          ]
+        },
+        {
+          "name": "问题修复",
+          "agents": ["zhangfei", "leixu", "wulan"],
+          "parallel": false,
+          "tasks": [
+            "雷绪: 快速定位问题根因",
+            "张飞: 分析并修复代码",
+            "吴兰: 验证修复效果"
+          ]
+        },
+        {
+          "name": "质量审查",
+          "agents": ["guanyu", "guanping", "zhoucang"],
+          "parallel": true,
+          "tasks": [
+            "关平: 代码风格检查",
+            "周仓: 安全检查",
+            "关羽: 综合审查确认"
+          ]
+        }
+      ],
+      "output": {
+        "format": "markdown",
+        "template": "bug-fix-report"
+      }
+    },
+    
+    "zentao-feature-dev": {
+      "name": "禅道需求开发工作流",
+      "trigger": "禅道需求 URL",
+      "orchestrator": "zhugeliang",
+      "parallel_teams": true,
+      "stages": [
+        {
+          "name": "需求分析",
+          "agents": ["zhouyu", "lusu"],
+          "parallel": false,
+          "tasks": [
+            "周瑜: 分析需求，制定技术方案",
+            "鲁肃: 评估资源，确定实施计划"
+          ]
+        },
+        {
+          "name": "情报收集",
+          "agents": ["simayi", "simashi"],
+          "parallel": true,
+          "tasks": [
+            "司马懿: 搜索现有代码结构",
+            "司马师: 分析相关模块架构"
+          ]
+        },
+        {
+          "name": "代码实现",
+          "agents": ["zhaoyun", "gaoshun", "chendao"],
+          "parallel": true,
+          "condition": "涉及前后端时并行",
+          "tasks": [
+            "高顺: 前端组件开发",
+            "陈到: 后端接口开发",
+            "赵云: 整体协调和复杂逻辑"
+          ]
+        },
+        {
+          "name": "质量审查",
+          "agents": ["guanyu", "guanping"],
+          "parallel": true,
+          "tasks": [
+            "关平: 代码规范检查",
+            "关羽: 功能完整性审查"
+          ]
+        }
+      ],
+      "output": {
+        "format": "markdown",
+        "template": "feature-dev-report"
+      }
+    },
+    
+    "zentao-task-execute": {
+      "name": "禅道任务执行工作流",
+      "trigger": "禅道任务 URL",
+      "orchestrator": "zhugeliang",
+      "parallel_teams": false,
+      "routing": {
+        "前端任务": {
+          "primary": "zhaoyun",
+          "support": ["gaoshun"]
+        },
+        "后端任务": {
+          "primary": "zhaoyun",
+          "support": ["chendao"]
+        },
+        "文档任务": {
+          "primary": "simazhao",
+          "support": []
+        },
+        "测试任务": {
+          "primary": "xushu",
+          "support": ["yanyan", "panglin"]
+        }
+      }
+    }
+  },
+  
+  "commands": {
+    "zt": {
+      "description": "禅道任务处理 - 自动识别类型并路由",
+      "agent": "zhugeliang",
+      "workflow": "auto-detect"
+    },
+    "zt-bug": {
+      "description": "禅道BUG修复",
+      "agent": "zhugeliang",
+      "workflow": "zentao-bug-fix"
+    },
+    "zt-feature": {
+      "description": "禅道需求开发",
+      "agent": "zhugeliang",
+      "workflow": "zentao-feature-dev"
+    },
+    "zt-task": {
+      "description": "禅道任务执行",
+      "agent": "zhugeliang",
+      "workflow": "zentao-task-execute"
+    }
+  }
+}
